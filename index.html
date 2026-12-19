@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÉBANO BOUTIQUE — Tienda Online Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FBF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-beige: #EFE8DC;
+      --bg-beige-soft: #F6F1E7;
+      --ink-black: #111111;
+      --ink-charcoal: #262626;
+      --ink-muted: #66625C;
+      --gold: #C49A45;
+      --gold-dark: #9D7627;
+      --border: #E5DEC9;
+      --ok: #1B6B43;
+      --ok-bg: #E8F6EE;
+      --warn: #8A5A00;
+      --warn-bg: #FFF5E0;
+      --danger: #9E2424;
+      --danger-bg: #FDECEC;
+      --radius: 10px;
+      --shadow: 0 10px 30px rgba(17, 17, 17, 0.06);
+      --shadow-lg: 0 22px 50px rgba(17, 17, 17, 0.14);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-cream);
+      color: var(--ink-black);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 18px; }
+    .hidden { display: none !important; }
+
+    /* Top bar */
+    .topbar {
+      background: var(--ink-black);
+      color: var(--bg-cream);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(196, 154, 69, 0.35);
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar-gold { color: var(--gold); font-weight: 600; }
+
+    /* Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(251, 249, 245, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand-logo { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      color: var(--ink-black);
+    }
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-btn {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: var(--ink-charcoal);
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--ink-black);
+      color: var(--gold);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--gold); }
+    .icon-btn.admin-pill {
+      background: var(--ink-black);
+      color: var(--gold);
+      border-color: var(--ink-black);
+    }
+    .badge-count {
+      background: var(--gold);
+      color: var(--ink-black);
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* Cloud sync indicator */
+    .sync-pill {
+      background: var(--bg-beige-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      padding: 6px 0;
+      color: var(--ink-charcoal);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(125deg, #111111 0%, #1d1914 55%, #2b2215 100%);
+      color: var(--bg-cream);
+      padding: 44px 0;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(196, 154, 69, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.03;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: #dfd8ca;
+      font-size: 15px;
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: var(--ink-black); }
+    .btn-gold:hover:not(:disabled) { background: #d5ab52; }
+    .btn-dark { background: var(--ink-black); color: var(--bg-cream); border: 1px solid var(--ink-black); }
+    .btn-dark:hover:not(:disabled) { background: #242424; }
+    .btn-outline { border: 1px solid var(--border); background: var(--bg-surface); color: var(--ink-black); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--ink-black); }
+    .btn-hero-light { border: 1px solid rgba(251, 249, 245, 0.35); color: var(--bg-cream); }
+    .btn-hero-light:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 11px; }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(196, 154, 69, 0.35);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .hero-card-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .hero-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Sections */
+    section.shop-section { padding: 36px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.08;
+    }
+
+    /* Department cards */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .dept-card {
+      background: var(--bg-beige-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: left;
+      transition: 0.2s;
+    }
+    .dept-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .dept-card h3 { font-family: var(--font-display); font-size: 26px; margin-bottom: 4px; }
+    .dept-card p { font-size: 13px; color: var(--ink-muted); margin-bottom: 10px; }
+    .dept-link { font-size: 12px; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* Filters */
+    .filters-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-charcoal); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg-cream);
+      font-size: 13px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+    }
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      padding-top: 8px;
+    }
+    .checkbox-inline input { width: auto; accent-color: var(--ink-black); }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+    .product-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-beige);
+      overflow: hidden;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .product-card:hover .product-media img { transform: scale(1.03); }
+    .tag-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .chip {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.85);
+      color: #fff;
+    }
+    .chip.gold { background: var(--gold); color: var(--ink-black); }
+    .chip.ok { background: var(--ok); color: #fff; }
+    .chip.warn { background: var(--warn); color: #fff; }
+    .chip.sold { background: var(--danger); color: #fff; }
+    .photo-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(17, 17, 17, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .product-code { font-size: 11px; font-weight: 700; color: var(--gold-dark); letter-spacing: 0.08em; }
+    .product-title { font-family: var(--font-display); font-size: 22px; line-height: 1.12; }
+    .product-meta { font-size: 12px; color: var(--ink-muted); }
+    .price-line { display: flex; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .price-now { font-size: 17px; font-weight: 700; color: var(--ink-black); }
+    .price-old { font-size: 13px; text-decoration: line-through; color: var(--ink-muted); }
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }
+
+    /* Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.68);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+      position: relative;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-family: var(--font-display); font-size: 28px; }
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Detail Album */
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .album-stage {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-beige);
+      border-radius: var(--radius);
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .album-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .album-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(17, 17, 17, 0.75);
+      color: #fff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .album-prev { left: 10px; }
+    .album-next { right: 10px; }
+    .album-counter {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(17, 17, 17, 0.8);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .thumbs-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      padding-bottom: 4px;
+    }
+    .thumb-item {
+      width: 60px;
+      height: 74px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+    }
+    .thumb-item.active { border-color: var(--gold); }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Admin Panel */
+    .admin-panel {
+      background: var(--bg-surface);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 26px 0;
+      box-shadow: var(--shadow);
+    }
+    .admin-sticky-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 30;
+      background: var(--ink-black);
+      color: var(--bg-cream);
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      border: 1px solid var(--gold);
+    }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+    }
+    .tab-btn.active {
+      background: var(--ink-black);
+      color: var(--gold);
+      border-color: var(--ink-black);
+    }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .photo-manager-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .photo-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      background: var(--bg-cream);
+      font-size: 11px;
+    }
+    .photo-box img { width: 100%; height: 110px; object-fit: cover; border-radius: 6px; margin-bottom: 6px; }
+    .photo-box-btns { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .status-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(27, 107, 67, 0.25); }
+    .status-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(138, 90, 0, 0.25); }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--bg-beige-soft); }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--ink-black);
+      color: var(--bg-cream);
+      padding: 36px 0 24px;
+      margin-top: 40px;
+      border-top: 3px solid var(--gold);
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px; }
+    .footer-grid h4 { font-family: var(--font-display); font-size: 22px; color: var(--gold); margin-bottom: 8px; }
+    .footer-grid p, .footer-grid li { font-size: 13px; color: #dcd5c7; list-style: none; margin-bottom: 5px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 14px;
+      font-size: 12px;
+      color: #b7afa0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .detail-grid, .dept-grid, .footer-grid, .form-grid-2, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .brand-name { font-size: 22px; }
+      .nav-btn { font-size: 10px; padding: 6px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>SANTA CRUZ DE LA SIERRA, BOLIVIA · MONEDA: <strong class="topbar-gold">BS</strong></span>
+      <span class="topbar-gold">“TU ESTILO, TU ESENCIA, TU IDENTIDAD”</span>
+      <span>WHATSAPP: <strong id="topbar-wa">75384013 / 64908852</strong></span>
+    </div>
+  </div>
+
+  <div class="sync-pill">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="cloud-status-text">Conectando con la base de datos en la nube...</span>
+      <span id="admin-badge-text" style="font-weight:600;color:var(--gold-dark);"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <button class="brand-logo" onclick="navigateTo('inicio')">
+        <span class="brand-name">ÉBANO BOUTIQUE</span>
+        <span class="brand-sub">Ropa Americana · Piezas Únicas</span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-btn active" data-section="inicio" onclick="navigateTo('inicio')">Inicio</button>
+        <button class="nav-btn" data-section="catalogo" onclick="navigateTo('catalogo')">Catálogo</button>
+        <button class="nav-btn" data-section="HOMBRE" onclick="navigateTo('HOMBRE')">Hombre</button>
+        <button class="nav-btn" data-section="MUJER" onclick="navigateTo('MUJER')">Mujer</button>
+        <button class="nav-btn" data-section="UNISEX" onclick="navigateTo('UNISEX')">Unisex</button>
+        <button class="nav-btn" data-section="nuevos" onclick="navigateTo('nuevos')">Nuevos Ingresos</button>
+        <button class="nav-btn" data-section="ofertas" onclick="navigateTo('ofertas')">Ofertas</button>
+        <button class="nav-btn" data-section="contacto" onclick="navigateTo('contacto')">Contacto</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openCartModal()">
+          Carrito <span class="badge-count" id="cart-count">0</span>
+        </button>
+        <button class="icon-btn admin-pill" id="admin-header-btn" onclick="handleAdminButtonClick()">
+          Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ADMIN PANEL (solo visible tras iniciar sesión con Firebase Auth) -->
+  <div class="container hidden" id="admin-section">
+    <div class="admin-panel">
+      <div class="admin-sticky-bar">
+        <div>
+          <strong style="color:var(--gold);">PANEL ADMINISTRATIVO EN LA NUBE · ÉBANO BOUTIQUE</strong>
+          <div id="admin-save-status" style="font-size:12px;color:#d6f5e3;">Sesión verificada. Todo lo que guardes lo verá el público.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold btn-sm" onclick="saveAllAdminChangesNow()">
+            Guardar Todo Ahora
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportStoreBackup()">
+            Respaldo .JSON
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="logoutAdmin()">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="tab-producto" onclick="switchAdminTab('tab-producto')">
+          1. Publicar / Editar Prenda
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-inventario" onclick="switchAdminTab('tab-inventario')">
+          2. Inventario y Estados
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-categorias" onclick="switchAdminTab('tab-categorias')">
+          3. Categorías
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-pedidos" onclick="switchAdminTab('tab-pedidos')">
+          4. Pedidos y Reservas
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-config" onclick="switchAdminTab('tab-config')">
+          5. WhatsApp, Envíos y Pagos
+        </button>
+      </div>
+
+      <!-- TAB 1: PRODUCT FORM -->
+      <div id="tab-producto" class="admin-tab-pane">
+        <div id="product-form-msg" class="status-banner status-ok hidden"></div>
+        <form id="product-form" onsubmit="handleSaveProduct(event)">
+          <input type="hidden" id="prod-edit-id" />
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="prod-code">Código Único *</label>
+              <input type="text" id="prod-code" placeholder="Ej: EB-005" required />
+            </div>
+            <div class="field">
+              <label for="prod-name">Nombre de la Prenda *</label>
+              <input type="text" id="prod-name" placeholder="Ej: Polera Boxy Vintage" required />
+            </div>
+            <div class="field">
+              <label for="prod-brand">Marca *</label>
+              <input type="text" id="prod-brand" placeholder="Ej: Nike / Carhartt / Levi's" required />
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-top:12px;">
+            <div class="field">
+              <label for="prod-section">Sección Comercial *</label>
+              <select id="prod-section" onchange="populateCategorySelect()" required>
+                <option value="HOMBRE">HOMBRE</option>
+                <option value="MUJER">MUJER</option>
+                <option value="UNISEX">UNISEX</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prod-category">Categoría *</label>
+              <select id="prod-category" required></select>
+            </div>
+            <div class="field">
+              <label for="prod-size">Talla *</label>
+              <select id="prod-size" onchange="toggleCustomSizeInput()">
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+                <option value="Talla única">Talla única</option>
+                <option value="28">28</option>
+                <option value="30">30</option>
+                <option value="32">32</option>
+                <option value="34">34</option>
+                <option value="36">36</option>
+                <option value="38">38</option>
+                <option value="Personalizada">Talla personalizada...</option>
+              </select>
+              <input type="text" id="prod-size-custom" placeholder="Escribe la talla (Ej: W31 L32)" class="hidden" style="margin-top:6px;" />
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-top:12px;">
+            <div class="field">
+              <label for="prod-price">Precio Actual (Bs) *</label>
+              <input type="number" id="prod-price" min="1" step="0.5" required />
+            </div>
+            <div class="field">
+              <label for="prod-old-price">Precio Anterior (Bs, opcional)</label>
+              <input type="number" id="prod-old-price" min="0" step="0.5" placeholder="Ej: 180" />
+            </div>
+            <div class="field">
+              <label for="prod-condition">Estado de Conservación *</label>
+              <select id="prod-condition">
+                <option value="Nuevo con etiqueta">Nuevo con etiqueta</option>
+                <option value="Nuevo sin etiqueta">Nuevo sin etiqueta</option>
+                <option value="Como nuevo">Como nuevo</option>
+                <option value="Muy buen estado" selected>Muy buen estado</option>
+                <option value="Buen estado">Buen estado</option>
+                <option value="Detalles de uso">Detalles de uso</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-top:12px;">
+            <div class="field">
+              <label for="prod-fit">Tipo de Corte (opcional)</label>
+              <select id="prod-fit" onchange="toggleCustomFitInput()">
+                <option value="">No aplica / Estándar</option>
+                <option value="Oversize">Oversize</option>
+                <option value="Regular Fit">Regular Fit</option>
+                <option value="Relaxed Fit">Relaxed Fit</option>
+                <option value="Slim Fit">Slim Fit</option>
+                <option value="Cropped">Cropped</option>
+                <option value="Wide Leg">Wide Leg</option>
+                <option value="Straight Fit">Straight Fit</option>
+                <option value="Personalizado">Otro corte personalizado...</option>
+              </select>
+              <input type="text" id="prod-fit-custom" placeholder="Escribe el tipo de corte" class="hidden" style="margin-top:6px;" />
+            </div>
+            <div class="field">
+              <label for="prod-status">Disponibilidad (Pieza Única 1/1)</label>
+              <select id="prod-status">
+                <option value="DISPONIBLE">DISPONIBLE</option>
+                <option value="RESERVADO">RESERVADO</option>
+                <option value="VENDIDO">VENDIDO</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prod-tag">Etiqueta Comercial</label>
+              <select id="prod-tag">
+                <option value="PIEZA ÚNICA">PIEZA ÚNICA</option>
+                <option value="NUEVO INGRESO">NUEVO INGRESO</option>
+                <option value="ÚLTIMA PRENDA">ÚLTIMA PRENDA</option>
+                <option value="OFERTA">OFERTA</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:12px;">
+            <div class="checkbox-inline">
+              <input type="checkbox" id="prod-new" checked />
+              <label for="prod-new">Marcar en Nuevos Ingresos / Recién Llegados</label>
+            </div>
+            <div class="checkbox-inline">
+              <input type="checkbox" id="prod-featured" />
+              <label for="prod-featured">Marcar como Prenda Destacada</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="prod-desc">Descripción y Detalles de la Prenda (costuras, tela, medidas o desgaste)</label>
+            <textarea id="prod-desc" rows="3" placeholder="Describe tela, medidas aproximadas, etiquetas o cualquier detalle particular..."></textarea>
+          </div>
+
+          <!-- Album Manager -->
+          <div class="field" style="margin-top:14px;background:var(--bg-beige-soft);padding:14px;border-radius:8px;border:1px solid var(--border);">
+            <label for="prod-photos-input">Mini Álbum Fotográfico de la Prenda (Sube varias fotos: frontal, trasera, etiqueta, tela, detalles)</label>
+            <input type="file" id="prod-photos-input" accept="image/*" multiple onchange="handlePhotoFilesSelected(event)" style="margin-top:6px;" />
+            <div id="admin-album-preview" class="photo-manager-list"></div>
+          </div>
+
+          <div class="btn-row" style="margin-top:16px;">
+            <button type="submit" id="btn-save-product-submit" class="btn btn-gold">
+              GUARDAR PRODUCTO EN LA NUBE
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetProductForm()">
+              Limpiar / Nueva Prenda
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: INVENTORY -->
+      <div id="tab-inventario" class="admin-tab-pane hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Prenda</th>
+                <th>Sección / Cat.</th>
+                <th>Talla</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-inventory-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: CATEGORIES -->
+      <div id="tab-categorias" class="admin-tab-pane hidden">
+        <div id="cat-form-msg" class="status-banner status-ok hidden"></div>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="cat-section-select">Sección</label>
+            <select id="cat-section-select" onchange="renderCategoryManager()">
+              <option value="HOMBRE">HOMBRE</option>
+              <option value="MUJER">MUJER</option>
+              <option value="UNISEX">UNISEX</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cat-new-name">Nueva Categoría</label>
+            <input type="text" id="cat-new-name" placeholder="Ej: Chamarras, Chaquetas, Bermudas" />
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-gold" onclick="addCategoryAndSave()">
+              GUARDAR CATEGORÍA
+            </button>
+          </div>
+        </div>
+        <div id="category-list-admin" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+
+      <!-- TAB 4: ORDERS & RESERVATIONS -->
+      <div id="tab-pedidos" class="admin-tab-pane hidden">
+        <h4 style="font-family:var(--font-display);font-size:22px;margin-bottom:8px;">Reservas Temporales Activas</h4>
+        <div id="admin-reservations-list" style="margin-bottom:18px;font-size:13px;"></div>
+
+        <h4 style="font-family:var(--font-display);font-size:22px;margin-bottom:8px;">Historial de Pedidos Generados</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Clienta</th>
+                <th>Entrega</th>
+                <th>Total</th>
+                <th>WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: CONFIG -->
+      <div id="tab-config" class="admin-tab-pane hidden">
+        <div id="config-form-msg" class="status-banner status-ok hidden"></div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="cfg-wa1">WhatsApp Oficial 1 (Bolivia)</label>
+            <input type="text" id="cfg-wa1" />
+          </div>
+          <div class="field">
+            <label for="cfg-wa2">WhatsApp Oficial 2 (Bolivia)</label>
+            <input type="text" id="cfg-wa2" />
+          </div>
+        </div>
+        <div class="form-grid-3" style="margin-top:12px;">
+          <div class="field">
+            <label for="cfg-delivery-scz">Delivery Santa Cruz (Bs)</label>
+            <input type="number" id="cfg-delivery-scz" min="0" step="1" />
+          </div>
+          <div class="field">
+            <label for="cfg-pickup-info">Punto de Recojo / Condiciones</label>
+            <input type="text" id="cfg-pickup-info" />
+          </div>
+          <div class="field">
+            <label for="cfg-reserve-mins">Tiempo de Reserva (minutos)</label>
+            <input type="number" id="cfg-reserve-mins" min="1" max="120" />
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="cfg-other-cities">Envíos a Otras Localidades de Bolivia</label>
+          <textarea id="cfg-other-cities" rows="2"></textarea>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="cfg-payments">Métodos de Pago (Efectivo, Transferencia Bancaria, QR)</label>
+          <textarea id="cfg-payments" rows="3"></textarea>
+        </div>
+        <div class="form-grid-3" style="margin-top:12px;">
+          <div class="field">
+            <label for="cfg-ig">Instagram (opcional)</label>
+            <input type="text" id="cfg-ig" placeholder="@ebanoboutique.bo" />
+          </div>
+          <div class="field">
+            <label for="cfg-fb">Facebook (opcional)</label>
+            <input type="text" id="cfg-fb" placeholder="Ébano Boutique" />
+          </div>
+          <div class="field">
+            <label for="cfg-tt">TikTok (opcional)</label>
+            <input type="text" id="cfg-tt" placeholder="@ebanoboutique" />
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button type="button" class="btn btn-gold" onclick="saveConfigAndNotify()">
+            GUARDAR CONFIGURACIÓN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero-banner">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker">Santa Cruz de la Sierra · Ropa Americana Exclusiva</span>
+        <h1>TU ESTILO, TU ESENCIA, TU IDENTIDAD</h1>
+        <p>
+          Prendas exclusivas de piezas únicas seleccionadas para quienes visten con personalidad.
+          Explora colecciones de Hombre, Mujer y Unisex con álbum fotográfico detallado de cada prenda.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="navigateTo('catalogo')">Explorar Catálogo</button>
+          <button class="btn btn-hero-light" onclick="navigateTo('HOMBRE')">Hombre</button>
+          <button class="btn btn-hero-light" onclick="navigateTo('MUJER')">Mujer</button>
+          <button class="btn btn-hero-light" onclick="navigateTo('UNISEX')">Unisex</button>
+        </div>
+      </div>
+      <div class="hero-card" id="hero-featured-box"></div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS & CURATED SECTIONS -->
+  <section class="shop-section" id="home-highlights">
+    <div class="container">
+      <div class="dept-grid">
+        <button class="dept-card" onclick="navigateTo('HOMBRE')">
+          <h3>HOMBRE</h3>
+          <p>Poleras, gorras, pantalones, jeans, camisas, hoodies, sudaderas, suéteres y accesorios.</p>
+          <span class="dept-link">Ver sección Hombre →</span>
+        </button>
+        <button class="dept-card" onclick="navigateTo('MUJER')">
+          <h3>MUJER</h3>
+          <p>Blusas, tops, bodys, calzas, pantalones, jeans, poleras, camisas, gorras y accesorios.</p>
+          <span class="dept-link">Ver sección Mujer →</span>
+        </button>
+        <button class="dept-card" onclick="navigateTo('UNISEX')">
+          <h3>UNISEX</h3>
+          <p>Piezas versátiles urbanas y streetwear en poleras, gorras, pantalones, hoodies y más.</p>
+          <span class="dept-link">Ver sección Unisex →</span>
+        </button>
+      </div>
+
+      <div id="curated-new-block" style="margin-bottom:28px;">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Recién llegados</div>
+            <h2 class="section-title">Nuevos Ingresos</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigateTo('nuevos')">Ver todos</button>
+        </div>
+        <div class="products-grid" id="grid-new-arrivals"></div>
+      </div>
+
+      <div id="curated-featured-block" style="margin-bottom:28px;">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Selección Ébano</div>
+            <h2 class="section-title">Prendas Destacadas</h2>
+          </div>
+        </div>
+        <div class="products-grid" id="grid-featured"></div>
+      </div>
+
+      <div id="curated-offers-block">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Precios especiales en Bs</div>
+            <h2 class="section-title">Ofertas y Promociones</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigateTo('ofertas')">Ver ofertas</button>
+        </div>
+        <div class="products-grid" id="grid-offers"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CATALOG -->
+  <section class="shop-section" id="main-catalog-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" id="catalog-kicker">Piezas únicas 1 de 1</div>
+          <h2 class="section-title" id="catalog-heading">Catálogo General</h2>
+        </div>
+        <span id="catalog-count-label" style="font-size:13px;color:var(--ink-muted);font-weight:600;"></span>
+      </div>
+
+      <div class="filters-box">
+        <div class="field">
+          <label for="filter-search">Buscar prenda o marca</label>
+          <input type="text" id="filter-search" placeholder="Ej: Carhartt, hoodie, EB-001" oninput="renderCatalog()" />
+        </div>
+        <div class="field">
+          <label for="filter-section">Sección</label>
+          <select id="filter-section" onchange="onFilterSectionChange()">
+            <option value="ALL">Todas</option>
+            <option value="HOMBRE">HOMBRE</option>
+            <option value="MUJER">MUJER</option>
+            <option value="UNISEX">UNISEX</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-category">Categoría</label>
+          <select id="filter-category" onchange="renderCatalog()">
+            <option value="ALL">Todas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-size">Talla</label>
+          <select id="filter-size" onchange="renderCatalog()">
+            <option value="ALL">Todas</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            <option value="Talla única">Talla única</option>
+            <option value="28">28</option>
+            <option value="30">30</option>
+            <option value="32">32</option>
+            <option value="34">34</option>
+            <option value="36">36</option>
+            <option value="38">38</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-condition">Estado</label>
+          <select id="filter-condition" onchange="renderCatalog()">
+            <option value="ALL">Todos</option>
+            <option value="Nuevo con etiqueta">Nuevo con etiqueta</option>
+            <option value="Nuevo sin etiqueta">Nuevo sin etiqueta</option>
+            <option value="Como nuevo">Como nuevo</option>
+            <option value="Muy buen estado">Muy buen estado</option>
+            <option value="Buen estado">Buen estado</option>
+            <option value="Detalles de uso">Detalles de uso</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-max-price">Precio máx (Bs)</label>
+          <input type="number" id="filter-max-price" min="0" placeholder="Sin límite" oninput="renderCatalog()" />
+        </div>
+        <div class="field">
+          <label for="filter-sort">Ordenar por</label>
+          <select id="filter-sort" onchange="renderCatalog()">
+            <option value="recent">Más recientes</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="filter-only-available" onchange="renderCatalog()" />
+            Solo disponibles
+          </label>
+        </div>
+      </div>
+
+      <div class="products-grid" id="main-products-grid"></div>
+
+      <div style="text-align:center;margin-top:24px;">
+        <button class="btn btn-outline hidden" id="btn-load-more" onclick="loadMoreProducts()">
+          Ver más prendas
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="shop-section" id="contact-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Atención directa</div>
+          <h2 class="section-title">Contacto, Envíos y Pagos</h2>
+        </div>
+      </div>
+      <div class="dept-grid" style="margin-bottom:0;">
+        <div class="dept-card">
+          <h3>WhatsApp Oficial</h3>
+          <p id="contact-wa-text">Líneas directas: 75384013 y 64908852 · Santa Cruz de la Sierra, Bolivia.</p>
+          <div class="btn-row">
+            <a id="wa-link-1" class="btn btn-gold btn-sm" target="_blank" rel="noopener">WhatsApp 75384013</a>
+            <a id="wa-link-2" class="btn btn-dark btn-sm" target="_blank" rel="noopener">WhatsApp 64908852</a>
+          </div>
+        </div>
+        <div class="dept-card">
+          <h3>Entregas en Bolivia</h3>
+          <p id="contact-delivery-text">Delivery en Santa Cruz, recojo coordinado y envíos a otras ciudades.</p>
+        </div>
+        <div class="dept-card">
+          <h3>Métodos de Pago</h3>
+          <p id="contact-payments-text">Efectivo, transferencia bancaria y pagos mediante QR.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ÉBANO BOUTIQUE</h4>
+          <p>“TU ESTILO, TU ESENCIA, TU IDENTIDAD”</p>
+          <p>Santa Cruz de la Sierra, Bolivia · Moneda: Bs.</p>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <ul>
+            <li><a href="#main-catalog-section" onclick="navigateTo('HOMBRE')">Hombre</a></li>
+            <li><a href="#main-catalog-section" onclick="navigateTo('MUJER')">Mujer</a></li>
+            <li><a href="#main-catalog-section" onclick="navigateTo('UNISEX')">Unisex</a></li>
+            <li><a href="#main-catalog-section" onclick="navigateTo('ofertas')">Ofertas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Canales</h4>
+          <p id="footer-wa">WhatsApp: 75384013 / 64908852</p>
+          <p id="footer-socials">Instagram · Facebook · TikTok (por configurar)</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ÉBANO BOUTIQUE · Todos los derechos reservados.</span>
+        <span>Cada prenda es una pieza única (1 unidad).</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="overlay hidden" id="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-title">Detalle</h3>
+        <button class="close-x" onclick="closeModal()">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    /* =====================================================================
+       PEGA AQUÍ LOS 6 DATOS DE TU firebaseConfig (SIN CONTRASEÑAS)
+       ===================================================================== */
+  const firebaseConfig = {
+  apiKey: "AIzaSyBKLXlKjFJeK23nEUQi45Djtfx6v833LrM",
+  authDomain: "ebano-boutique.firebaseapp.com",
+  projectId: "ebano-boutique",
+  storageBucket: "ebano-boutique.firebasestorage.app",
+  messagingSenderId: "395691299013",
+  appId: "1:395691299013:web:2035d6fa16f1b6b36fa0ac",
+  measurementId: "G-T012T8RN0J"
+};
+
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("PEGA_AQUI");
+    let auth = null;
+    let db = null;
+    let storeDocRef = null;
+
+    const DEFAULT_CATEGORIES = {
+      HOMBRE: ["Poleras", "Gorras", "Pantalones", "Jeans", "Camisas", "Hoodies", "Sudaderas", "Suéteres", "Accesorios"],
+      MUJER: ["Blusas", "Tops", "Bodys", "Calzas", "Pantalones", "Jeans", "Poleras", "Camisas", "Gorras", "Accesorios"],
+      UNISEX: ["Poleras", "Gorras", "Pantalones", "Jeans", "Camisas", "Hoodies", "Sudaderas", "Suéteres", "Accesorios"]
+    };
+
+    function makeSvgPhoto(label, bg1, bg2, accent) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="875" viewBox="0 0 700 875">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="700" height="875" fill="url(#g)"/>
+        <rect x="38" y="38" width="624" height="799" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>
+        <text x="350" y="105" text-anchor="middle" fill="${accent}" font-family="Georgia,serif" font-size="24" letter-spacing="6">ÉBANO BOUTIQUE</text>
+        <circle cx="350" cy="410" r="145" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-opacity="0.5"/>
+        <text x="350" y="405" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="28" font-weight="bold">${label}</text>
+        <text x="350" y="445" text-anchor="middle" fill="${accent}" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">PIEZA ÚNICA · SANTA CRUZ</text>
+        <text x="350" y="795" text-anchor="middle" fill="#e6dec8" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">TU ESTILO, TU ESENCIA, TU IDENTIDAD</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const INITIAL_STATE = {
+      categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+      config: {
+        wa1: "75384013",
+        wa2: "64908852",
+        deliveryScz: 15,
+        pickupInfo: "Recojo coordinado en Santa Cruz de la Sierra (previo acuerdo).",
+        otherCities: "Envíos a otras ciudades de Bolivia mediante flota o encomienda coordinada (costo según destino).",
+        payments: "Aceptamos efectivo, transferencia bancaria y pagos mediante QR. Los datos exactos se confirman al cerrar tu pedido.",
+        reserveMinutes: 20,
+        instagram: "",
+        facebook: "",
+        tiktok: ""
+      },
+      products: [
+        {
+          id: "p-1",
+          code: "EB-001",
+          name: "Polera Boxy Heavyweight Street",
+          brand: "Carhartt WIP",
+          section: "UNISEX",
+          category: "Poleras",
+          size: "L",
+          fit: "Oversize",
+          condition: "Muy buen estado",
+          price: 120,
+          oldPrice: 150,
+          status: "DISPONIBLE",
+          tag: "NUEVO INGRESO",
+          isNew: true,
+          featured: true,
+          description: "Algodón pesado de excelente caída, cuello firme y costuras reforzadas. Pieza única.",
+          photos: [
+            makeSvgPhoto("FRENTE · BOXY TEE", "#151515", "#2c2419", "#C49A45"),
+            makeSvgPhoto("ESPALDA · BOXY TEE", "#221d16", "#111111", "#C49A45"),
+            makeSvgPhoto("ETIQUETA Y COSTURA", "#191919", "#342b1d", "#EFE8DC")
+          ],
+          createdAt: Date.now() - 400000
+        },
+        {
+          id: "p-2",
+          code: "EB-002",
+          name: "Jean Wide Leg Vintage Wash",
+          brand: "Levi's",
+          section: "MUJER",
+          category: "Jeans",
+          size: "30",
+          fit: "Wide Leg",
+          condition: "Como nuevo",
+          price: 165,
+          oldPrice: null,
+          status: "DISPONIBLE",
+          tag: "PIEZA ÚNICA",
+          isNew: true,
+          featured: true,
+          description: "Denim de tiro medio/alto con caída amplia y lavado clásico americano. Una sola unidad.",
+          photos: [
+            makeSvgPhoto("FRENTE · WIDE LEG", "#1c1915", "#382e20", "#C49A45"),
+            makeSvgPhoto("DETALLE DENIM", "#121212", "#262119", "#C49A45")
+          ],
+          createdAt: Date.now() - 300000
+        },
+        {
+          id: "p-3",
+          code: "EB-003",
+          name: "Hoodie Clásico Urbano",
+          brand: "Nike",
+          section: "HOMBRE",
+          category: "Hoodies",
+          size: "XL",
+          fit: "Relaxed Fit",
+          condition: "Nuevo sin etiqueta",
+          price: 190,
+          oldPrice: 230,
+          status: "DISPONIBLE",
+          tag: "OFERTA",
+          isNew: false,
+          featured: true,
+          description: "Capucha doble capa, bolsillo canguro y felpa interior suave. Ideal para clima fresco.",
+          photos: [
+            makeSvgPhoto("HOODIE · FRONTAL", "#111111", "#2b2318", "#C49A45"),
+            makeSvgPhoto("PUÑO Y FELPA", "#1b1712", "#111111", "#EFE8DC")
+          ],
+          createdAt: Date.now() - 200000
+        },
+        {
+          id: "p-4",
+          code: "EB-004",
+          name: "Gorra Snapback Clásica",
+          brand: "New Era",
+          section: "UNISEX",
+          category: "Gorras",
+          size: "Talla única",
+          fit: "",
+          condition: "Muy buen estado",
+          price: 85,
+          oldPrice: null,
+          status: "DISPONIBLE",
+          tag: "ÚLTIMA PRENDA",
+          isNew: true,
+          featured: false,
+          description: "Visera firme, bordado limpio y ajuste trasero funcional.",
+          photos: [
+            makeSvgPhoto("GORRA · ÁNGULO 1", "#161411", "#33291b", "#C49A45")
+          ],
+          createdAt: Date.now() - 100000
+        }
+      ],
+      reservations: [],
+      orders: []
+    };
+
+    const CART_SESSION_KEY = "ebano_visitor_cart_ids";
+    let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+    let visitorCartIds = JSON.parse(localStorage.getItem(CART_SESSION_KEY) || "[]");
+    let currentAdminUser = null;
+    let activeNavSection = "inicio";
+    let visibleLimit = 8;
+    let draftAlbumPhotos = [];
+    let currentDetailProductId = null;
+    let currentDetailPhotoIdx = 0;
+    let touchStartX = 0;
+
+    function setCloudBanner(text, isError = false) {
+      const el = document.getElementById("cloud-status-text");
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isError ? "var(--danger)" : "var(--ink-charcoal)";
+    }
+
+    async function persistPublicStoreToCloud(reasonText) {
+      if (!isFirebaseConfigured || !storeDocRef) {
+        alert("Falta pegar tu firebaseConfig en el archivo index.html para guardar en la nube.");
+        return false;
+      }
+      try {
+        const payload = {
+          categories: state.categories,
+          config: state.config,
+          products: state.products,
+          reservations: state.reservations,
+          orders: state.orders,
+          updatedAt: Date.now()
+        };
+        await setDoc(storeDocRef, payload);
+        const nowStr = new Date().toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const statusEl = document.getElementById("admin-save-status");
+        if (statusEl) {
+          statusEl.textContent = `${reasonText || "Guardado en la nube"} · Visible para todo el público (${nowStr})`;
+        }
+        setCloudBanner(`Catálogo sincronizado en vivo con la nube (${nowStr})`);
+        return true;
+      } catch (err) {
+        console.error(err);
+        alert("Error al guardar en Firestore: " + (err.message || err));
+        return false;
+      }
+    }
+
+    function initFirebaseSync() {
+      if (!isFirebaseConfigured) {
+        setCloudBanner("Modo vista previa: pega tu firebaseConfig en index.html para activar guardado público en la nube.", true);
+        populateFilterCategories();
+        renderCatalog();
+        return;
+      }
+
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      storeDocRef = doc(db, "ebano_boutique", "catalogo_principal");
+
+      onAuthStateChanged(auth, (user) => {
+        currentAdminUser = user || null;
+        const adminSec = document.getElementById("admin-section");
+        const badge = document.getElementById("admin-badge-text");
+        const headerBtn = document.getElementById("admin-header-btn");
+
+        if (currentAdminUser) {
+          badge.textContent = `Admin activo: ${currentAdminUser.email}`;
+          headerBtn.textContent = "Panel Admin";
+          adminSec.classList.remove("hidden");
+          populateCategorySelect();
+          fillConfigForm();
+          renderAdminAlbumPreview();
+          renderAdminTables();
+        } else {
+          badge.textContent = "";
+          headerBtn.textContent = "Admin";
+          adminSec.classList.add("hidden");
+        }
+      });
+
+      onSnapshot(
+        storeDocRef,
+        async (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            state = {
+              categories: data.categories || JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+              config: { ...INITIAL_STATE.config, ...(data.config || {}) },
+              products: Array.isArray(data.products) ? data.products : [],
+              reservations: Array.isArray(data.reservations) ? data.reservations : [],
+              orders: Array.isArray(data.orders) ? data.orders : []
+            };
+            setCloudBanner("Catálogo en vivo · Todos los productos están sincronizados.");
+          } else {
+            setCloudBanner("Base de datos nueva lista. Inicia sesión en Admin para publicar tus prendas.");
+          }
+          populateFilterCategories();
+          renderCatalog();
+          if (currentAdminUser) renderAdminTables();
+        },
+        (err) => {
+          console.error(err);
+          setCloudBanner("Error de conexión con Firestore: verifica las reglas de lectura pública.", true);
+        }
+      );
+    }
+
+    function saveVisitorCartLocal() {
+      localStorage.setItem(CART_SESSION_KEY, JSON.stringify(visitorCartIds));
+    }
+
+    async function cleanupExpiredReservations() {
+      const now = Date.now();
+      let changed = false;
+      const kept = [];
+      for (const r of state.reservations) {
+        if (r.expiresAt <= now) {
+          const prod = state.products.find(p => p.id === r.productId);
+          if (prod && prod.status === "RESERVADO") {
+            prod.status = "DISPONIBLE";
+            changed = true;
+          }
+          visitorCartIds = visitorCartIds.filter(id => id !== r.productId);
+        } else {
+          kept.push(r);
+        }
+      }
+      if (changed || kept.length !== state.reservations.length) {
+        state.reservations = kept;
+        saveVisitorCartLocal();
+        if (isFirebaseConfigured && storeDocRef) {
+          await persistPublicStoreToCloud("Reserva vencida liberada");
+        }
+      }
+    }
+
+    function formatBs(val) {
+      const num = Number(val || 0);
+      return `Bs ${num.toFixed(num % 1 === 0 ? 0 : 2)}`;
+    }
+
+    function getStatusChipClass(status) {
+      if (status === "DISPONIBLE") return "ok";
+      if (status === "RESERVADO") return "warn";
+      return "sold";
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* Navigation & Filters */
+    window.navigateTo = function (section) {
+      activeNavSection = section;
+      visibleLimit = 8;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === section);
+      });
+
+      const secFilter = document.getElementById("filter-section");
+      const onlyAvail = document.getElementById("filter-only-available");
+      const heading = document.getElementById("catalog-heading");
+      const kicker = document.getElementById("catalog-kicker");
+
+      if (section === "HOMBRE" || section === "MUJER" || section === "UNISEX") {
+        secFilter.value = section;
+        heading.textContent = `Sección ${section}`;
+        kicker.textContent = `Colección exclusiva ${section}`;
+        document.getElementById("main-catalog-section").scrollIntoView({ behavior: "smooth" });
+      } else if (section === "nuevos") {
+        secFilter.value = "ALL";
+        heading.textContent = "Nuevos Ingresos";
+        kicker.textContent = "Recién llegados a Santa Cruz";
+        document.getElementById("main-catalog-section").scrollIntoView({ behavior: "smooth" });
+      } else if (section === "ofertas") {
+        secFilter.value = "ALL";
+        heading.textContent = "Ofertas y Promociones";
+        kicker.textContent = "Prendas seleccionadas en Bs";
+        document.getElementById("main-catalog-section").scrollIntoView({ behavior: "smooth" });
+      } else if (section === "catalogo") {
+        secFilter.value = "ALL";
+        heading.textContent = "Catálogo Completo";
+        kicker.textContent = "Piezas únicas 1 de 1";
+        document.getElementById("main-catalog-section").scrollIntoView({ behavior: "smooth" });
+      } else if (section === "contacto") {
+        document.getElementById("contact-section").scrollIntoView({ behavior: "smooth" });
+      } else {
+        secFilter.value = "ALL";
+        onlyAvail.checked = false;
+        heading.textContent = "Catálogo General";
+        kicker.textContent = "Piezas únicas 1 de 1";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      populateFilterCategories();
+      renderCatalog();
+    };
+
+    window.onFilterSectionChange = function () {
+      populateFilterCategories();
+      renderCatalog();
+    };
+
+    function populateFilterCategories() {
+      const secVal = document.getElementById("filter-section").value;
+      const catSel = document.getElementById("filter-category");
+      const prev = catSel.value;
+      let cats = [];
+      if (secVal === "ALL") {
+        cats = [...new Set([
+          ...(state.categories.HOMBRE || []),
+          ...(state.categories.MUJER || []),
+          ...(state.categories.UNISEX || [])
+        ])];
+      } else {
+        cats = state.categories[secVal] || [];
+      }
+      catSel.innerHTML = `<option value="ALL">Todas</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if ([...catSel.options].some(o => o.value === prev)) catSel.value = prev;
+    }
+
+    function getFilteredProducts() {
+      const q = (document.getElementById("filter-search").value || "").trim().toLowerCase();
+      const sec = document.getElementById("filter-section").value;
+      const cat = document.getElementById("filter-category").value;
+      const size = document.getElementById("filter-size").value;
+      const cond = document.getElementById("filter-condition").value;
+      const maxPrice = parseFloat(document.getElementById("filter-max-price").value);
+      const sort = document.getElementById("filter-sort").value;
+      const onlyAvail = document.getElementById("filter-only-available").checked;
+
+      let list = state.products.filter(p => {
+        if (activeNavSection === "nuevos" && !p.isNew && p.tag !== "NUEVO INGRESO") return false;
+        if (activeNavSection === "ofertas" && !(p.oldPrice && Number(p.oldPrice) > Number(p.price)) && p.tag !== "OFERTA") return false;
+        if (sec !== "ALL" && p.section !== sec) return false;
+        if (cat !== "ALL" && p.category !== cat) return false;
+        if (size !== "ALL" && p.size !== size) return false;
+        if (cond !== "ALL" && p.condition !== cond) return false;
+        if (!Number.isNaN(maxPrice) && maxPrice > 0 && Number(p.price) > maxPrice) return false;
+        if (onlyAvail && p.status !== "DISPONIBLE") return false;
+        if (q) {
+          const hay = `${p.code} ${p.name} ${p.brand} ${p.category} ${p.section} ${p.size}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => Number(a.price) - Number(b.price));
+      else if (sort === "price-desc") list.sort((a, b) => Number(b.price) - Number(a.price));
+      else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      return list;
+    }
+
+    function renderProductCard(p) {
+      const mainPhoto = (p.photos && p.photos[0]) || makeSvgPhoto(p.name, "#141414", "#2a2217", "#C49A45");
+      const photoCount = (p.photos && p.photos.length) || 1;
+      const inCart = visitorCartIds.includes(p.id);
+      const canAdd = p.status === "DISPONIBLE" && !inCart;
+
+      return `
+        <article class="product-card">
+          <div class="product-media" onclick="openProductDetail('${p.id}')" style="cursor:pointer;">
+            <img src="${mainPhoto}" alt="${esc(p.name)}" loading="lazy" />
+            <div class="tag-row">
+              <span class="chip ${getStatusChipClass(p.status)}">${esc(p.status)}</span>
+              <span class="chip gold">${esc(p.tag || "PIEZA ÚNICA")}</span>
+            </div>
+            <span class="photo-pill">1/${photoCount} fotos</span>
+          </div>
+          <div class="product-body">
+            <div class="product-code">${esc(p.code)} · ${esc(p.section)} · ${esc(p.category)}</div>
+            <h3 class="product-title">${esc(p.name)}</h3>
+            <div class="product-meta">Marca: <strong>${esc(p.brand)}</strong> · Talla: <strong>${esc(p.size)}</strong> · ${esc(p.condition)}</div>
+            <div class="price-line">
+              <span class="price-now">${formatBs(p.price)}</span>
+              ${p.oldPrice && Number(p.oldPrice) > Number(p.price) ? `<span class="price-old">${formatBs(p.oldPrice)}</span>` : ""}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm" onclick="openProductDetail('${p.id}')">Ver prenda</button>
+              ${p.status === "DISPONIBLE"
+                ? `<button class="btn btn-dark btn-sm" ${!canAdd ? "disabled" : ""} onclick="addToCart('${p.id}')">${inCart ? "En carrito" : "+ Carrito"}</button>`
+                : `<button class="btn btn-outline btn-sm" disabled>${esc(p.status)}</button>`
+              }
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    window.renderCatalog = function () {
+      const filtered = getFilteredProducts();
+      const slice = filtered.slice(0, visibleLimit);
+      const grid = document.getElementById("main-products-grid");
+      document.getElementById("catalog-count-label").textContent = `${filtered.length} prenda(s) encontrada(s)`;
+
+      if (!slice.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;padding:24px;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;">No hay prendas que coincidan con los filtros seleccionados.</p>`;
+      } else {
+        grid.innerHTML = slice.map(renderProductCard).join("");
+      }
+
+      document.getElementById("btn-load-more").classList.toggle("hidden", filtered.length <= visibleLimit);
+      renderCuratedSections();
+      renderHeroFeatured();
+      updateCartBadge();
+      updateConfigUI();
+    };
+
+    function renderCuratedSections() {
+      const sorted = [...state.products].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const newList = sorted.filter(p => p.isNew || p.tag === "NUEVO INGRESO").slice(0, 4);
+      const featList = sorted.filter(p => p.featured).slice(0, 4);
+      const offerList = sorted.filter(p => (p.oldPrice && Number(p.oldPrice) > Number(p.price)) || p.tag === "OFERTA").slice(0, 4);
+
+      document.getElementById("grid-new-arrivals").innerHTML = (newList.length ? newList : sorted.slice(0, 4)).map(renderProductCard).join("");
+      document.getElementById("grid-featured").innerHTML = (featList.length ? featList : sorted.slice(0, 4)).map(renderProductCard).join("");
+      document.getElementById("grid-offers").innerHTML = (offerList.length ? offerList : sorted.slice(0, 4)).map(renderProductCard).join("");
+    }
+
+    function renderHeroFeatured() {
+      const box = document.getElementById("hero-featured-box");
+      const item = state.products.find(p => p.featured && p.status === "DISPONIBLE") || state.products[0];
+      if (!item) return;
+      const img = (item.photos && item.photos[0]) || "";
+      box.innerHTML = `
+        <img class="hero-card-img" src="${img}" alt="${esc(item.name)}" />
+        <div class="hero-card-meta">
+          <div>
+            <div style="font-size:11px;color:var(--gold);font-weight:700;">${esc(item.code)} · ${esc(item.tag || "PIEZA ÚNICA")}</div>
+            <div style="font-family:var(--font-display);font-size:24px;">${esc(item.name)}</div>
+            <div style="font-size:12px;color:#d6cfc2;">${esc(item.brand)} · Talla ${esc(item.size)} · ${formatBs(item.price)}</div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="openProductDetail('${item.id}')">Ver prenda</button>
+        </div>
+      `;
+    }
+
+    window.loadMoreProducts = function () {
+      visibleLimit += 8;
+      renderCatalog();
+    };
+
+    /* Product Detail & Swipeable Mini Album */
+    window.openProductDetail = function (productId) {
+      const p = state.products.find(item => item.id === productId);
+      if (!p) return;
+      currentDetailProductId = p.id;
+      currentDetailPhotoIdx = 0;
+
+      const photos = (p.photos && p.photos.length) ? p.photos : [makeSvgPhoto(p.name, "#141414", "#2a2217", "#C49A45")];
+      const waMsg = encodeURIComponent(`Hola ÉBANO BOUTIQUE, deseo consultar por la prenda ${p.code} - ${p.name} (${p.brand}, Talla ${p.size}, ${formatBs(p.price)}).`);
+      const waUrl = `https://wa.me/591${state.config.wa1}?text=${waMsg}`;
+
+      document.getElementById("modal-title").textContent = `${p.code} · ${p.name}`;
+      document.getElementById("modal-body").innerHTML = `
+        <div class="detail-grid">
+          <div>
+            <div class="album-stage" id="detail-album-stage"
+                 ontouchstart="onAlbumTouchStart(event)"
+                 ontouchend="onAlbumTouchEnd(event)">
+              <img id="detail-main-img" src="${photos[0]}" alt="${esc(p.name)}" onclick="zoomCurrentPhoto()" title="Toca para ampliar" />
+              ${photos.length > 1 ? `
+                <button type="button" class="album-nav album-prev" onclick="changeDetailPhoto(-1)">‹</button>
+                <button type="button" class="album-nav album-next" onclick="changeDetailPhoto(1)">›</button>
+              ` : ""}
+              <span class="album-counter" id="detail-photo-counter">1 / ${photos.length}</span>
+            </div>
+            <div class="thumbs-row" id="detail-thumbs-row">
+              ${photos.map((src, idx) => `
+                <button type="button" class="thumb-item ${idx === 0 ? "active" : ""}" onclick="setDetailPhoto(${idx})">
+                  <img src="${src}" alt="Foto ${idx + 1}" />
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="btn-row">
+              <span class="chip ${getStatusChipClass(p.status)}">${esc(p.status)}</span>
+              <span class="chip gold">${esc(p.tag || "PIEZA ÚNICA")}</span>
+              <span class="chip">1 UNIDAD</span>
+            </div>
+            <div style="font-size:24px;font-weight:700;">
+              ${formatBs(p.price)}
+              ${p.oldPrice && Number(p.oldPrice) > Number(p.price) ? `<span class="price-old" style="margin-left:8px;">${formatBs(p.oldPrice)}</span>` : ""}
+            </div>
+            <div style="font-size:13px;color:var(--ink-muted);">
+              <div><strong>Código:</strong> ${esc(p.code)}</div>
+              <div><strong>Marca:</strong> ${esc(p.brand)}</div>
+              <div><strong>Sección:</strong> ${esc(p.section)} · <strong>Categoría:</strong> ${esc(p.category)}</div>
+              <div><strong>Talla:</strong> ${esc(p.size)}</div>
+              ${p.fit ? `<div><strong>Tipo de corte:</strong> ${esc(p.fit)}</div>` : ""}
+              <div><strong>Estado de conservación:</strong> ${esc(p.condition)}</div>
+            </div>
+            <p style="font-size:14px;background:var(--bg-surface);padding:12px;border-radius:8px;border:1px solid var(--border);">
+              ${esc(p.description || "Pieza exclusiva seleccionada para ÉBANO BOUTIQUE.")}
+            </p>
+            <div class="btn-row" style="margin-top:8px;">
+              ${p.status === "DISPONIBLE"
+                ? `<button type="button" class="btn btn-dark" onclick="addToCart('${p.id}'); closeModal();">Agregar al carrito</button>`
+                : `<button type="button" class="btn btn-outline" disabled>${esc(p.status)}</button>`
+              }
+              <a class="btn btn-gold" href="${waUrl}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      `;
+      openModal();
+    };
+
+    window.setDetailPhoto = function (idx) {
+      const p = state.products.find(item => item.id === currentDetailProductId);
+      if (!p || !p.photos || !p.photos.length) return;
+      const total = p.photos.length;
+      currentDetailPhotoIdx = ((idx % total) + total) % total;
+      const mainImg = document.getElementById("detail-main-img");
+      const counter = document.getElementById("detail-photo-counter");
+      if (mainImg) mainImg.src = p.photos[currentDetailPhotoIdx];
+      if (counter) counter.textContent = `${currentDetailPhotoIdx + 1} / ${total}`;
+      document.querySelectorAll("#detail-thumbs-row .thumb-item").forEach((el, i) => {
+        el.classList.toggle("active", i === currentDetailPhotoIdx);
+      });
+    };
+
+    window.changeDetailPhoto = function (delta) {
+      setDetailPhoto(currentDetailPhotoIdx + delta);
+    };
+
+    window.onAlbumTouchStart = function (e) {
+      if (e.touches && e.touches.length) touchStartX = e.touches[0].clientX;
+    };
+
+    window.onAlbumTouchEnd = function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 38) changeDetailPhoto(diff < 0 ? 1 : -1);
+    };
+
+    window.zoomCurrentPhoto = function () {
+      const p = state.products.find(item => item.id === currentDetailProductId);
+      if (!p || !p.photos || !p.photos[currentDetailPhotoIdx]) return;
+      const w = window.open("", "_blank");
+      if (w) {
+        w.document.write(`<title>${esc(p.code)} · ${esc(p.name)}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${p.photos[currentDetailPhotoIdx]}" style="max-width:100%;max-height:100vh;object-fit:contain;" /></body>`);
+      }
+    };
+
+    /* Cart & Cloud Reservation Control */
+    window.addToCart = async function (productId) {
+      const p = state.products.find(item => item.id === productId);
+      if (!p) return;
+      if (p.status !== "DISPONIBLE") {
+        alert("Esta prenda ya no está disponible.");
+        return;
+      }
+      if (visitorCartIds.includes(productId)) {
+        alert("Esta prenda exclusiva (1 unidad) ya está en tu carrito.");
+        return;
+      }
+
+      const mins = Number(state.config.reserveMinutes || 20);
+      p.status = "RESERVADO";
+      visitorCartIds.push(productId);
+      saveVisitorCartLocal();
+
+      state.reservations = state.reservations.filter(r => r.productId !== productId);
+      state.reservations.push({
+        productId,
+        code: p.code,
+        name: p.name,
+        expiresAt: Date.now() + mins * 60 * 1000
+      });
+
+      if (isFirebaseConfigured && storeDocRef) {
+        await persistPublicStoreToCloud("Reserva temporal activada");
+      }
+      renderCatalog();
+    };
+
+    window.removeFromCart = async function (productId) {
+      visitorCartIds = visitorCartIds.filter(id => id !== productId);
+      saveVisitorCartLocal();
+      state.reservations = state.reservations.filter(r => r.productId !== productId);
+      const p = state.products.find(item => item.id === productId);
+      if (p && p.status === "RESERVADO") {
+        p.status = "DISPONIBLE";
+      }
+      if (isFirebaseConfigured && storeDocRef) {
+        await persistPublicStoreToCloud("Prenda liberada del carrito");
+      }
+      renderCatalog();
+      openCartModal();
+    };
+
+    function updateCartBadge() {
+      const validIds = visitorCartIds.filter(id => state.products.some(p => p.id === id));
+      if (validIds.length !== visitorCartIds.length) {
+        visitorCartIds = validIds;
+        saveVisitorCartLocal();
+      }
+      const el = document.getElementById("cart-count");
+      if (el) el.textContent = String(visitorCartIds.length);
+    }
+
+    window.openCartModal = function () {
+      const items = visitorCartIds.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+      const subtotal = items.reduce((acc, p) => acc + Number(p.price || 0), 0);
+      const deliveryFee = Number(state.config.deliveryScz || 15);
+
+      document.getElementById("modal-title").textContent = "Tu Carrito · Ébano Boutique";
+      if (!items.length) {
+        document.getElementById("modal-body").innerHTML = `
+          <p style="margin-bottom:14px;">Tu carrito está vacío. Recuerda que cada prenda es una pieza única (1 unidad).</p>
+          <button type="button" class="btn btn-gold" onclick="closeModal()">Continuar comprando</button>
+        `;
+        openModal();
+        return;
+      }
+
+      document.getElementById("modal-body").innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+          ${items.map(p => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg-surface);padding:10px 12px;border-radius:8px;border:1px solid var(--border);">
+              <div>
+                <strong>${esc(p.code)} · ${esc(p.name)}</strong>
+                <div style="font-size:12px;color:var(--ink-muted);">Marca: ${esc(p.brand)} · Talla: ${esc(p.size)} · Cant: 1</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <strong>${formatBs(p.price)}</strong>
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeFromCart('${p.id}')">Quitar</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <form id="checkout-form" onsubmit="submitOrderToWhatsApp(event)">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="order-client-name">Nombre de la clienta *</label>
+              <input type="text" id="order-client-name" required placeholder="Tu nombre completo" />
+            </div>
+            <div class="field">
+              <label for="order-wa-target">Enviar pedido a WhatsApp *</label>
+              <select id="order-wa-target">
+                <option value="${esc(state.config.wa1)}">WhatsApp ${esc(state.config.wa1)}</option>
+                <option value="${esc(state.config.wa2)}">WhatsApp ${esc(state.config.wa2)}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:12px;">
+            <div class="field">
+              <label for="order-delivery-mode">Modalidad de entrega *</label>
+              <select id="order-delivery-mode" onchange="updateCartTotalPreview()">
+                <option value="Delivery a domicilio">Delivery a domicilio (${formatBs(deliveryFee)})</option>
+                <option value="Recojo en punto de entrega">Recojo en punto de entrega (Bs 0)</option>
+                <option value="Envío a otra localidad de Bolivia">Envío a otra localidad de Bolivia</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="order-payment-method">Método de pago *</label>
+              <select id="order-payment-method">
+                <option value="Pago mediante QR">Pago mediante QR</option>
+                <option value="Transferencia bancaria">Transferencia bancaria</option>
+                <option value="Efectivo">Efectivo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="order-address">Dirección o localidad de entrega *</label>
+            <input type="text" id="order-address" required placeholder="Zona / Barrio / Dirección o ciudad de Bolivia" />
+          </div>
+
+          <div id="cart-total-box" style="margin-top:14px;padding:12px;background:var(--bg-beige-soft);border-radius:8px;font-size:14px;">
+            Subtotal prendas: <strong>${formatBs(subtotal)}</strong> · Envío estimado: <strong>${formatBs(deliveryFee)}</strong> · Total: <strong>${formatBs(subtotal + deliveryFee)}</strong>
+          </div>
+
+          <div class="btn-row" style="margin-top:16px;">
+            <button type="submit" class="btn btn-gold">Finalizar pedido por WhatsApp</button>
+            <button type="button" class="btn btn-outline" onclick="closeModal()">Continuar comprando</button>
+          </div>
+        </form>
+      `;
+      openModal();
+    };
+
+    window.updateCartTotalPreview = function () {
+      const items = visitorCartIds.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+      const subtotal = items.reduce((acc, p) => acc + Number(p.price || 0), 0);
+      const mode = document.getElementById("order-delivery-mode")?.value || "";
+      const fee = mode.startsWith("Delivery") ? Number(state.config.deliveryScz || 15) : 0;
+      const box = document.getElementById("cart-total-box");
+      if (box) {
+        box.innerHTML = `Subtotal prendas: <strong>${formatBs(subtotal)}</strong> · Envío: <strong>${formatBs(fee)}</strong> · Total: <strong>${formatBs(subtotal + fee)}</strong>`;
+      }
+    };
+
+    window.submitOrderToWhatsApp = async function (e) {
+      e.preventDefault();
+      const items = visitorCartIds.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+      if (!items.length) return;
+
+      for (const p of items) {
+        if (p.status === "VENDIDO") {
+          alert(`La prenda ${p.code} (${p.name}) ya fue vendida.`);
+          return;
+        }
+      }
+
+      const clientName = document.getElementById("order-client-name").value.trim();
+      const targetWa = document.getElementById("order-wa-target").value.trim();
+      const deliveryMode = document.getElementById("order-delivery-mode").value;
+      const paymentMethod = document.getElementById("order-payment-method").value;
+      const address = document.getElementById("order-address").value.trim();
+
+      const subtotal = items.reduce((acc, p) => acc + Number(p.price || 0), 0);
+      const fee = deliveryMode.startsWith("Delivery") ? Number(state.config.deliveryScz || 15) : 0;
+      const total = subtotal + fee;
+
+      for (const p of items) {
+        p.status = "VENDIDO";
+      }
+      visitorCartIds = [];
+      saveVisitorCartLocal();
+      state.reservations = [];
+
+      const linesText = items.map(p =>
+        `- [${p.code}] ${p.name} | Marca: ${p.brand} | Talla: ${p.size} | Cant: 1 | ${formatBs(p.price)}`
+      ).join("\n");
+
+      const message =
+`*NUEVO PEDIDO — ÉBANO BOUTIQUE*\n` +
+`Clienta: ${clientName}\n` +
+`Modalidad de entrega: ${deliveryMode}\n` +
+`Dirección: ${address}\n` +
+`Método de pago: ${paymentMethod}\n\n` +
+`*Detalle de prendas:*\n${linesText}\n\n` +
+`Envío: ${formatBs(fee)}\n` +
+`*TOTAL A PAGAR: ${formatBs(total)}*`;
+
+      state.orders.unshift({
+        id: "ord-" + Date.now(),
+        date: new Date().toLocaleString("es-BO"),
+        clientName,
+        deliveryMode,
+        address,
+        paymentMethod,
+        total: formatBs(total),
+        wa: targetWa,
+        summary: linesText
+      });
+
+      if (isFirebaseConfigured && storeDocRef) {
+        await persistPublicStoreToCloud("Pedido registrado y prendas vendidas");
+      }
+      closeModal();
+      renderCatalog();
+
+      const url = `https://wa.me/591${targetWa.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    };
+
+    /* Firebase Auth Login (sin credenciales expuestas en el HTML) */
+    window.handleAdminButtonClick = function () {
+      if (currentAdminUser) {
+        const sec = document.getElementById("admin-section");
+        sec.classList.toggle("hidden");
+        if (!sec.classList.contains("hidden")) {
+          renderAdminTables();
+          sec.scrollIntoView({ behavior: "smooth" });
+        }
+        return;
+      }
+
+      document.getElementById("modal-title").textContent = "Acceso Administrador · Ébano Boutique";
+      document.getElementById("modal-body").innerHTML = `
+        <form onsubmit="submitAdminLogin(event)" style="max-width:380px;">
+          <div class="field" style="margin-bottom:14px;">
+            <label for="adm-pass">Pin de Acceso</label>
+            <input type="password" id="adm-pass" required placeholder="••••••••" />
+          </div>
+          <div id="login-error-box" style="color:var(--danger);font-size:13px;margin-bottom:10px;"></div>
+          <button type="submit" id="btn-login-submit" class="btn btn-gold">Ingresar al Panel</button>
+        </form>
+      `;
+      openModal();
+    };
+
+    window.submitAdminLogin = async function (e) {
+      e.preventDefault();
+      if (!isFirebaseConfigured || !auth) {
+        alert("Primero pega tu firebaseConfig en el código index.html.");
+        return;
+      }
+      const pass = document.getElementById("adm-pass").value;
+      const errBox = document.getElementById("login-error-box");
+      const btn = document.getElementById("btn-login-submit");
+
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+      errBox.textContent = "";
+
+      try {
+        // Primero se valida el PIN local. Si es correcto, el siguiente paso
+        // es autenticar la sesión en Firebase.
+        if (pass.trim() !== "2026") {
+          errBox.textContent = "PIN incorrecto. Verifica el código e inténtalo nuevamente.";
+          return;
+        }
+
+        await signInAnonymously(auth);
+        closeModal();
+      } catch (err) {
+        console.error("Error durante el acceso de administrador:", err);
+        const code = err && err.code ? err.code : "";
+        const firebaseMessages = {
+          "auth/operation-not-allowed": "Firebase tiene deshabilitado el acceso anónimo. En Firebase Console entra a Authentication → Sign-in method y habilita Anónimo.",
+          "auth/unauthorized-domain": "Este dominio no está autorizado en Firebase. Agrégalo en Authentication → Settings → Authorized domains.",
+          "auth/network-request-failed": "No se pudo conectar con Firebase. Revisa tu conexión a Internet y vuelve a intentarlo.",
+          "auth/invalid-api-key": "La API Key de Firebase no es válida. Revisa el firebaseConfig del proyecto.",
+          "auth/too-many-requests": "Firebase bloqueó temporalmente los intentos. Espera un momento y vuelve a intentarlo."
+        };
+        errBox.textContent = firebaseMessages[code]
+          || `El PIN fue aceptado, pero Firebase no pudo iniciar la sesión${code ? ` (${code})` : ""}. Revisa la consola del navegador para ver el detalle.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ingresar al Panel";
+      }
+    };
+
+    window.logoutAdmin = async function () {
+      if (auth) await signOut(auth);
+    };
+
+    window.switchAdminTab = function (tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".admin-tab-pane").forEach(pane => pane.classList.toggle("hidden", pane.id !== tabId));
+      if (tabId === "tab-categorias") renderCategoryManager();
+      if (tabId === "tab-inventario" || tabId === "tab-pedidos") renderAdminTables();
+      if (tabId === "tab-config") fillConfigForm();
+    };
+
+    window.populateCategorySelect = function (selectedCat) {
+      const sec = document.getElementById("prod-section").value;
+      const sel = document.getElementById("prod-category");
+      const cats = state.categories[sec] || [];
+      sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if (selectedCat && cats.includes(selectedCat)) sel.value = selectedCat;
+    };
+
+    window.toggleCustomSizeInput = function () {
+      const val = document.getElementById("prod-size").value;
+      document.getElementById("prod-size-custom").classList.toggle("hidden", val !== "Personalizada");
+    };
+
+    window.toggleCustomFitInput = function () {
+      const val = document.getElementById("prod-fit").value;
+      document.getElementById("prod-fit-custom").classList.toggle("hidden", val !== "Personalizado");
+    };
+
+   /* Subida directa a ImageKit.io (guarda solo la URL en Firestore) */
+    const IMAGEKIT_PUBLIC_KEY = "public_7yeAAvcr1/WXdk9hEBXoAOXlhAo=";
+    const IMAGEKIT_AUTH_ENDPOINT = "/.netlify/functions/auth-imagekit";
+
+    async function uploadImageToImageKit(file) {
+      const authRes = await fetch(IMAGEKIT_AUTH_ENDPOINT);
+      if (!authRes.ok) {
+        throw new Error("No se pudo autenticar con Netlify. Revisa IMAGEKIT_PRIVATE_KEY.");
+      }
+      const authData = await authRes.json();
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("fileName", `ebano_${Date.now()}_${file.name.replace(/\s+/g, "_")}`);
+      formData.append("folder", "/ebano-boutique");
+      formData.append("publicKey", IMAGEKIT_PUBLIC_KEY);
+      formData.append("signature", authData.signature);
+      formData.append("expire", authData.expire);
+      formData.append("token", authData.token);
+
+      const uploadRes = await fetch("https://upload.imagekit.io/api/v1/files/upload", {
+        method: "POST",
+        body: formData
+      });
+
+      const uploadData = await uploadRes.json();
+      if (!uploadRes.ok || !uploadData.url) {
+        throw new Error(uploadData.message || "Error al subir la foto a ImageKit.");
+      }
+
+      return uploadData.url;
+    }
+
+    window.handlePhotoFilesSelected = async function (e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const wrap = document.getElementById("admin-album-preview");
+      wrap.innerHTML = `<span style="font-size:13px;font-weight:700;color:var(--gold-dark);">Subiendo ${files.length} foto(s) a ImageKit... por favor espera...</span>`;
+
+      try {
+        for (const f of files) {
+          const imageUrl = await uploadImageToImageKit(f);
+          draftAlbumPhotos.push(imageUrl);
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Error al subir imagen: " + (err.message || err));
+      }
+
+      e.target.value = "";
+      renderAdminAlbumPreview();
+    };
+
+    window.renderAdminAlbumPreview = function () {
+      const wrap = document.getElementById("admin-album-preview");
+      if (!draftAlbumPhotos.length) {
+        wrap.innerHTML = `<span style="font-size:12px;color:var(--ink-muted);">Aún no hay fotos cargadas para esta prenda (se generará una portada automática si guardas sin fotos).</span>`;
+        return;
+      }
+      wrap.innerHTML = draftAlbumPhotos.map((src, idx) => `
+        <div class="photo-box">
+          <img src="${src}" alt="Foto ${idx + 1}" />
+          <div style="font-weight:700;margin-bottom:4px;">${idx === 0 ? "★ Principal" : `Foto ${idx + 1}`}</div>
+          <div class="photo-box-btns">
+            ${idx > 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="makePhotoMain(${idx})">Principal</button>` : ""}
+            ${idx > 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="movePhoto(${idx}, -1)">↑</button>` : ""}
+            ${idx < draftAlbumPhotos.length - 1 ? `<button type="button" class="btn btn-outline btn-sm" onclick="movePhoto(${idx}, 1)">↓</button>` : ""}
+            <label class="btn btn-outline btn-sm" style="margin:0;">
+              Cambiar
+              <input type="file" accept="image/*" style="display:none;" onchange="replacePhotoAt(${idx}, event)" />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removeDraftPhoto(${idx})">×</button>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    window.makePhotoMain = function (idx) {
+      const [item] = draftAlbumPhotos.splice(idx, 1);
+      draftAlbumPhotos.unshift(item);
+      renderAdminAlbumPreview();
+    };
+
+    window.movePhoto = function (idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= draftAlbumPhotos.length) return;
+      const temp = draftAlbumPhotos[idx];
+      draftAlbumPhotos[idx] = draftAlbumPhotos[target];
+      draftAlbumPhotos[target] = temp;
+      renderAdminAlbumPreview();
+    };
+
+    window.replacePhotoAt = async function (idx, e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        draftAlbumPhotos[idx] = await uploadImageToImageKit(file);
+        renderAdminAlbumPreview();
+      } catch (err) {
+        alert("Error al reemplazar imagen: " + (err.message || err));
+      }
+    };
+
+    window.removeDraftPhoto = function (idx) {
+      draftAlbumPhotos.splice(idx, 1);
+      renderAdminAlbumPreview();
+    };
+
+    window.handleSaveProduct = async function (e) {
+      e.preventDefault();
+      if (!currentAdminUser) {
+        alert("Debes iniciar sesión como administrador para guardar.");
+        return;
+      }
+
+      const btn = document.getElementById("btn-save-product-submit");
+      btn.disabled = true;
+      btn.textContent = "Guardando en la nube...";
+
+      const editId = document.getElementById("prod-edit-id").value.trim();
+      const code = document.getElementById("prod-code").value.trim().toUpperCase();
+      const name = document.getElementById("prod-name").value.trim();
+      const brand = document.getElementById("prod-brand").value.trim();
+      const section = document.getElementById("prod-section").value;
+      const category = document.getElementById("prod-category").value;
+
+      let size = document.getElementById("prod-size").value;
+      if (size === "Personalizada") {
+        size = document.getElementById("prod-size-custom").value.trim() || "Talla única";
+      }
+
+      let fit = document.getElementById("prod-fit").value;
+      if (fit === "Personalizado") {
+        fit = document.getElementById("prod-fit-custom").value.trim();
+      }
+
+      const price = Number(document.getElementById("prod-price").value);
+      const oldPriceRaw = document.getElementById("prod-old-price").value;
+      const oldPrice = oldPriceRaw ? Number(oldPriceRaw) : null;
+      const condition = document.getElementById("prod-condition").value;
+      const status = document.getElementById("prod-status").value;
+      const tag = document.getElementById("prod-tag").value;
+      const isNew = document.getElementById("prod-new").checked;
+      const featured = document.getElementById("prod-featured").checked;
+      const description = document.getElementById("prod-desc").value.trim();
+
+      const photos = draftAlbumPhotos.length
+        ? [...draftAlbumPhotos]
+        : [makeSvgPhoto(name, "#141414", "#2b2318", "#C49A45")];
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          state.products[idx] = {
+            ...state.products[idx],
+            code, name, brand, section, category, size, fit,
+            price, oldPrice, condition, status, tag, isNew, featured, description, photos
+          };
+        }
+      } else {
+        state.products.unshift({
+          id: "p-" + Date.now(),
+          code, name, brand, section, category, size, fit,
+          price, oldPrice, condition, status, tag, isNew, featured, description, photos,
+          createdAt: Date.now()
+        });
+      }
+
+      const ok = await persistPublicStoreToCloud(`Producto ${code} guardado en la nube`);
+      btn.disabled = false;
+      btn.textContent = "GUARDAR PRODUCTO EN LA NUBE";
+
+      if (ok) {
+        renderCatalog();
+        renderAdminTables();
+        const msgEl = document.getElementById("product-form-msg");
+        msgEl.textContent = `Guardado en la nube: ${code} — ${name} (${formatBs(price)}). Ya es visible para todos los clientes.`;
+        msgEl.classList.remove("hidden");
+      }
+    };
+
+    window.editProductById = function (id) {
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+      switchAdminTab("tab-producto");
+      document.getElementById("prod-edit-id").value = p.id;
+      document.getElementById("prod-code").value = p.code;
+      document.getElementById("prod-name").value = p.name;
+      document.getElementById("prod-brand").value = p.brand;
+      document.getElementById("prod-section").value = p.section;
+      populateCategorySelect(p.category);
+
+      const sizeSel = document.getElementById("prod-size");
+      if ([...sizeSel.options].some(o => o.value === p.size)) {
+        sizeSel.value = p.size;
+        document.getElementById("prod-size-custom").classList.add("hidden");
+      } else {
+        sizeSel.value = "Personalizada";
+        const cust = document.getElementById("prod-size-custom");
+        cust.classList.remove("hidden");
+        cust.value = p.size;
+      }
+
+      const fitSel = document.getElementById("prod-fit");
+      if ([...fitSel.options].some(o => o.value === (p.fit || ""))) {
+        fitSel.value = p.fit || "";
+        document.getElementById("prod-fit-custom").classList.add("hidden");
+      } else {
+        fitSel.value = "Personalizado";
+        const fcust = document.getElementById("prod-fit-custom");
+        fcust.classList.remove("hidden");
+        fcust.value = p.fit || "";
+      }
+
+      document.getElementById("prod-price").value = p.price;
+      document.getElementById("prod-old-price").value = p.oldPrice || "";
+      document.getElementById("prod-condition").value = p.condition;
+      document.getElementById("prod-status").value = p.status;
+      document.getElementById("prod-tag").value = p.tag || "PIEZA ÚNICA";
+      document.getElementById("prod-new").checked = Boolean(p.isNew);
+      document.getElementById("prod-featured").checked = Boolean(p.featured);
+      document.getElementById("prod-desc").value = p.description || "";
+      draftAlbumPhotos = [...(p.photos || [])];
+      renderAdminAlbumPreview();
+      document.getElementById("product-form-msg").classList.add("hidden");
+    };
+
+    window.resetProductForm = function () {
+      document.getElementById("product-form").reset();
+      document.getElementById("prod-edit-id").value = "";
+      document.getElementById("prod-size-custom").classList.add("hidden");
+      document.getElementById("prod-fit-custom").classList.add("hidden");
+      const nextNum = String(state.products.length + 1).padStart(3, "0");
+      document.getElementById("prod-code").value = `EB-${nextNum}`;
+      populateCategorySelect();
+      draftAlbumPhotos = [];
+      renderAdminAlbumPreview();
+    };
+
+    window.deleteProductById = async function (id) {
+      if (!confirm("¿Eliminar esta prenda definitivamente para todo el público?")) return;
+      state.products = state.products.filter(p => p.id !== id);
+      visitorCartIds = visitorCartIds.filter(cid => cid !== id);
+      saveVisitorCartLocal();
+      await persistPublicStoreToCloud("Prenda eliminada");
+      renderCatalog();
+      renderAdminTables();
+    };
+
+    window.quickChangeStatus = async function (id, newStatus) {
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+      p.status = newStatus;
+      if (newStatus !== "RESERVADO") {
+        state.reservations = state.reservations.filter(r => r.productId !== id);
+      }
+      await persistPublicStoreToCloud(`Estado actualizado a ${newStatus}`);
+      renderCatalog();
+      renderAdminTables();
+    };
+
+    function renderAdminTables() {
+      const tbody = document.getElementById("admin-inventory-tbody");
+      if (tbody) {
+        tbody.innerHTML = state.products.map(p => `
+          <tr>
+            <td><strong>${esc(p.code)}</strong></td>
+            <td>${esc(p.name)}</td>
+            <td>${esc(p.section)} / ${esc(p.category)}</td>
+            <td>${esc(p.size)}</td>
+            <td>${formatBs(p.price)}</td>
+            <td>
+              <select onchange="quickChangeStatus('${p.id}', this.value)" style="padding:4px 6px;border-radius:6px;border:1px solid var(--border);">
+                <option value="DISPONIBLE" ${p.status === "DISPONIBLE" ? "selected" : ""}>DISPONIBLE</option>
+                <option value="RESERVADO" ${p.status === "RESERVADO" ? "selected" : ""}>RESERVADO</option>
+                <option value="VENDIDO" ${p.status === "VENDIDO" ? "selected" : ""}>VENDIDO</option>
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-outline btn-sm" onclick="editProductById('${p.id}')">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteProductById('${p.id}')">Borrar</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      const resBox = document.getElementById("admin-reservations-list");
+      if (resBox) {
+        if (!state.reservations.length) {
+          resBox.innerHTML = `<p style="color:var(--ink-muted);">No hay reservas activas en este momento.</p>`;
+        } else {
+          resBox.innerHTML = state.reservations.map(r => {
+            const minsLeft = Math.max(1, Math.ceil((r.expiresAt - Date.now()) / 60000));
+            return `<div style="margin-bottom:4px;">• <strong>${esc(r.code)}</strong> (${esc(r.name)}) — vence en ~${minsLeft} min</div>`;
+          }).join("");
+        }
+      }
+
+      const ordBody = document.getElementById("admin-orders-tbody");
+      if (ordBody) {
+        ordBody.innerHTML = state.orders.length
+          ? state.orders.map(o => `
+              <tr>
+                <td>${esc(o.date)}</td>
+                <td><strong>${esc(o.clientName)}</strong></td>
+                <td>${esc(o.deliveryMode)} (${esc(o.address)})</td>
+                <td><strong>${esc(o.total)}</strong></td>
+                <td>${esc(o.wa)}</td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="5" style="color:var(--ink-muted);">Aún no se han registrado pedidos.</td></tr>`;
+      }
+    }
+
+    window.renderCategoryManager = function () {
+      const sec = document.getElementById("cat-section-select").value;
+      const list = state.categories[sec] || [];
+      const box = document.getElementById("category-list-admin");
+      box.innerHTML = list.map(cat => `
+        <span class="chip" style="display:inline-flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;">
+          ${esc(cat)}
+          <button type="button" style="color:#ffb3b3;font-weight:700;" onclick="removeCategory('${esc(sec)}', '${esc(cat)}')">×</button>
+        </span>
+      `).join("");
+    };
+
+    window.addCategoryAndSave = async function () {
+      const sec = document.getElementById("cat-section-select").value;
+      const input = document.getElementById("cat-new-name");
+      const name = input.value.trim();
+      if (!name) return;
+      state.categories[sec] = state.categories[sec] || [];
+      if (!state.categories[sec].includes(name)) {
+        state.categories[sec].push(name);
+      }
+      input.value = "";
+      const ok = await persistPublicStoreToCloud(`Categoría "${name}" guardada`);
+      if (ok) {
+        renderCategoryManager();
+        populateCategorySelect();
+        populateFilterCategories();
+        const msg = document.getElementById("cat-form-msg");
+        msg.textContent = `Categoría "${name}" guardada en ${sec} y publicada.`;
+        msg.classList.remove("hidden");
+      }
+    };
+
+    window.removeCategory = async function (sec, cat) {
+      state.categories[sec] = (state.categories[sec] || []).filter(c => c !== cat);
+      await persistPublicStoreToCloud("Categoría eliminada");
+      renderCategoryManager();
+      populateCategorySelect();
+      populateFilterCategories();
+    };
+
+    function fillConfigForm() {
+      document.getElementById("cfg-wa1").value = state.config.wa1 || "";
+      document.getElementById("cfg-wa2").value = state.config.wa2 || "";
+      document.getElementById("cfg-delivery-scz").value = state.config.deliveryScz ?? 15;
+      document.getElementById("cfg-pickup-info").value = state.config.pickupInfo || "";
+      document.getElementById("cfg-reserve-mins").value = state.config.reserveMinutes || 20;
+      document.getElementById("cfg-other-cities").value = state.config.otherCities || "";
+      document.getElementById("cfg-payments").value = state.config.payments || "";
+      document.getElementById("cfg-ig").value = state.config.instagram || "";
+      document.getElementById("cfg-fb").value = state.config.facebook || "";
+      document.getElementById("cfg-tt").value = state.config.tiktok || "";
+    }
+
+    window.saveConfigAndNotify = async function () {
+      state.config = {
+        ...state.config,
+        wa1: (document.getElementById("cfg-wa1").value || "75384013").trim(),
+        wa2: (document.getElementById("cfg-wa2").value || "64908852").trim(),
+        deliveryScz: Number(document.getElementById("cfg-delivery-scz").value || 0),
+        pickupInfo: document.getElementById("cfg-pickup-info").value.trim(),
+        reserveMinutes: Math.max(1, Number(document.getElementById("cfg-reserve-mins").value || 20)),
+        otherCities: document.getElementById("cfg-other-cities").value.trim(),
+        payments: document.getElementById("cfg-payments").value.trim(),
+        instagram: document.getElementById("cfg-ig").value.trim(),
+        facebook: document.getElementById("cfg-fb").value.trim(),
+        tiktok: document.getElementById("cfg-tt").value.trim()
+      };
+      const ok = await persistPublicStoreToCloud("Configuración guardada");
+      if (ok) {
+        updateConfigUI();
+        const msg = document.getElementById("config-form-msg");
+        msg.textContent = "Configuración de WhatsApp, entregas, pagos y redes guardada en la nube.";
+        msg.classList.remove("hidden");
+      }
+    };
+
+    window.saveAllAdminChangesNow = async function () {
+      if (!document.getElementById("tab-config").classList.contains("hidden")) {
+        state.config.wa1 = (document.getElementById("cfg-wa1").value || state.config.wa1).trim();
+        state.config.wa2 = (document.getElementById("cfg-wa2").value || state.config.wa2).trim();
+        state.config.deliveryScz = Number(document.getElementById("cfg-delivery-scz").value ?? state.config.deliveryScz);
+        state.config.pickupInfo = document.getElementById("cfg-pickup-info").value.trim();
+        state.config.reserveMinutes = Math.max(1, Number(document.getElementById("cfg-reserve-mins").value || 20));
+        state.config.otherCities = document.getElementById("cfg-other-cities").value.trim();
+        state.config.payments = document.getElementById("cfg-payments").value.trim();
+        state.config.instagram = document.getElementById("cfg-ig").value.trim();
+        state.config.facebook = document.getElementById("cfg-fb").value.trim();
+        state.config.tiktok = document.getElementById("cfg-tt").value.trim();
+      }
+      const ok = await persistPublicStoreToCloud("Todo guardado en la nube");
+      if (ok) {
+        updateConfigUI();
+        alert("Todos los cambios se guardaron en la nube y ya son visibles para el público.");
+      }
+    };
+
+    function updateConfigUI() {
+      const { wa1, wa2, deliveryScz, pickupInfo, otherCities, payments, instagram, facebook, tiktok } = state.config;
+      document.getElementById("topbar-wa").textContent = `${wa1} / ${wa2}`;
+      document.getElementById("footer-wa").textContent = `WhatsApp: ${wa1} / ${wa2}`;
+      document.getElementById("contact-wa-text").textContent = `Líneas directas: ${wa1} y ${wa2} · Santa Cruz de la Sierra, Bolivia.`;
+
+      const baseGreeting = encodeURIComponent("Hola ÉBANO BOUTIQUE, quiero consultar sobre sus prendas disponibles.");
+      const l1 = document.getElementById("wa-link-1");
+      const l2 = document.getElementById("wa-link-2");
+      if (l1) { l1.textContent = `WhatsApp ${wa1}`; l1.href = `https://wa.me/591${wa1.replace(/\D/g, "")}?text=${baseGreeting}`; }
+      if (l2) { l2.textContent = `WhatsApp ${wa2}`; l2.href = `https://wa.me/591${wa2.replace(/\D/g, "")}?text=${baseGreeting}`; }
+
+      document.getElementById("contact-delivery-text").textContent =
+        `Delivery Santa Cruz: ${formatBs(deliveryScz)}. ${pickupInfo} ${otherCities}`;
+      document.getElementById("contact-payments-text").textContent = payments;
+
+      const socials = [
+        instagram ? `Instagram: ${instagram}` : null,
+        facebook ? `Facebook: ${facebook}` : null,
+        tiktok ? `TikTok: ${tiktok}` : null
+      ].filter(Boolean);
+      document.getElementById("footer-socials").textContent = socials.length
+        ? socials.join(" · ")
+        : "Instagram · Facebook · TikTok (por configurar)";
+    }
+
+    window.exportStoreBackup = function () {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ebano-boutique-nube-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    /* Modal Helpers */
+    window.openModal = function () {
+      document.getElementById("modal-overlay").classList.remove("hidden");
+    };
+    window.closeModal = function () {
+      document.getElementById("modal-overlay").classList.add("hidden");
+    };
+    window.handleOverlayClick = function (e) {
+      if (e.target.id === "modal-overlay") closeModal();
+    };
+
+    initFirebaseSync();
+    setInterval(cleanupExpiredReservations, 30000);
+  </script>
+</body>
+</html>
